@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.11.1] — 2026-12-01
+
+### Improved
+- **New app icon**: classic football symbol in the shared style of Abu's personal apps (deep green, metallic white ball), for the PWA icons, apple-touch icon, and favicon.
+
 ## [1.11.0] — 2026-10-24
 
 ### Added
