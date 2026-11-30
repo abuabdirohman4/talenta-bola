@@ -4,7 +4,7 @@ import Script from "next/script";
 export function UmamiScript() {
   return (
     <Script
-      src="https://umami.abuabdirohman.com/script.js"
+      src="https://umami.abuabdirohman.com/s.js"
       data-website-id="011b06cf-a38e-488e-aec5-1d48e12940c8"
       data-domains="talenta-bola.vercel.app"
       data-exclude-search="true"
