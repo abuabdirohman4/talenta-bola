@@ -1,17 +1,16 @@
 import Script from "next/script";
 
+// Umami self-host; id website bukan rahasia.
 export function UmamiScript() {
-  const id = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID;
-  if (!id) return null;
-  const host = process.env.NEXT_PUBLIC_UMAMI_HOST ?? "https://umami.abuabdirohman.com";
   return (
     <Script
-      defer
-      src={`${host}/script.js`}
-      data-website-id={id}
+      src="https://umami.abuabdirohman.com/script.js"
+      data-website-id="011b06cf-a38e-488e-aec5-1d48e12940c8"
+      data-domains="talenta-bola.vercel.app"
       data-exclude-search="true"
       strategy="afterInteractive"
     />
   );
 }
+
 export default UmamiScript;
