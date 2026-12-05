@@ -1,6 +1,7 @@
 // Seed akun demo fiktif "SSB Garuda Muda" (slug: demo) untuk rekaman konten.
 // Pemakaian: ENV_FILE=.env.production DEMO_ACCESS_CODE=<kode> npx tsx scripts/seed-demo.ts [--reset]
 import { randomBytes } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { config } from "dotenv";
 import { and, eq, isNull, ne } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/postgres-js";
@@ -25,6 +26,13 @@ import { permissionNotice } from "../src/lib/notif-format";
 import { NARRATIVE_FIELDS, RUBRIC, type NarrativeKey } from "../src/lib/rubric";
 
 config({ path: process.env.ENV_FILE ?? ".env.local" });
+
+const avatars: string[] = JSON.parse(
+  readFileSync(new URL("./demo-avatars.json", import.meta.url), "utf8")
+);
+if (!Array.isArray(avatars) || avatars.length === 0) {
+  throw new Error("demo-avatars.json kosong atau tidak valid");
+}
 
 const DEMO_SLUG = "demo";
 const DEMO_NAME = "SSB Garuda Muda";
@@ -208,7 +216,9 @@ async function main() {
         { group: ku2014, birthYear: 2014, names: ROSTER_DEMO.slice(40), minH: 135, maxH: 155 },
       ] as const;
 
+      // Nomor WA fiktif hanya dipakai sebagai tautan wa.me manual (app tidak mengirim WA otomatis).
       const playerValues: (typeof players.$inferInsert)[] = [];
+      let globalIndex = 0;
       for (const spec of groupRosters) {
         const positions = buildPositions(spec.names.length, rand);
         const daysInYear = spec.birthYear % 4 === 0 ? 366 : 365;
@@ -231,10 +241,12 @@ async function main() {
             heightCm: randOneDec(spec.minH, spec.maxH),
             weightKg: randOneDec(24, 40),
             parentName: `Bapak/Ibu ${lastName}`,
-            parentPhoneWa: null,
+            parentPhoneWa: "62811000" + String(globalIndex + 1).padStart(4, "0"),
+            photoUrl: avatars[(globalIndex * 7) % avatars.length]!,
             sortOrder: idx + 1,
             parentToken: makeToken(),
           });
+          globalIndex++;
         });
       }
 
